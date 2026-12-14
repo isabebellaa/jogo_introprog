@@ -1,3 +1,4 @@
+
 import random
 
 pontuacao = 0
@@ -27,17 +28,18 @@ def calcular_pontos(nivel, tentativas):
         print("Bônus! Você acertou rápido e ganhou +10 pontos!")
         pontos = pontos + 10
 
-    return pontos  # Devolve os pontos calculados para a variável lá de baixo
+    return pontos
 
 # Variável para saber se o jogador aceitou ir direto para a fase secreta
 ir_para_secreta = False
 
-# MENU INICIAL (Com validação para não fechar se digitar errado)
+# MENU INICIAL
 print("      ACERTE O NÚMERO")
 print("1 - JOGAR")
 print("2 - SAIR")
 opcao = input("Escolha uma opção: ")
 
+# VALIDAÇÃO DO MENU INICIAL
 while opcao != "1" and opcao != "2":
     print("Opção inválida!")
     opcao = input("Escolha 1 ou 2: ")
@@ -47,33 +49,35 @@ while jogar:
     # SE ESCOLHER JOGAR
     if opcao == "1":
 
-        # Se ele NÃO veio do convite da fase secreta, mostra o menu normal
+        # Se NÃO veio do convite da fase secreta, mostra o menu normal
         if ir_para_secreta == False:
             print("Vamos lá!!!")
             print("Escolha a dificuldade:")
 
-            print("1 - Fácil")
+            print("1 - Fácil - 10 pontos")
             print("Números de -10 até 10 - Para quem está começando!")
+            print()
 
-            print("2 - Médio")
+            print("2 - Médio - 20 pontos")
             print("Números de -50 até 50 - Um desafio um pouco maior!")
+            print()
 
-            print("3 - Difícil")
+            print("3 - Difícil - 30 pontos")
             print("Números de -100 até 100 - Para quem gosta de desafios!")
 
             nivel = input("Digite sua escolha: ")
 
-            # ESCOLHA DO NÍVEL (Voltou a ser simples, só 1, 2 ou 3!)
+            # VALIDAÇÃO DA ESCOLHA DO NÍVEL
             while nivel != "1" and nivel != "2" and nivel != "3":
                 print("Opção inválida!")
                 nivel = input("Escolha 1, 2 ou 3: ")
 
-        # Se ele aceitou o convite da fase secreta, o nível já vira "4" automaticamente
+        # Se aceitou o convite, entra diretamente na fase secreta
         else:
             print("\n=== BEM-VINDO À FASE SECRETA (MESTRE) ===")
             print("Números de -500 até 500 - Boa sorte!")
             nivel = "4"
-            ir_para_secreta = False  # Reseta para voltar ao normal depois
+            ir_para_secreta = False
 
         # SORTEIO DO NÚMERO SECRETO
         if nivel == "1":
@@ -90,7 +94,7 @@ while jogar:
         print("Ele pode ser positivo ou negativo.")
         print("--------------------------------------------")
 
-        # Proteção contra letras no primeiro palpite
+        # PROTEÇÃO CONTRA LETRAS NO PRIMEIRO PALPITE
         while True:
             try:
                 palpite = int(input("Digite o seu palpite: "))
@@ -109,7 +113,7 @@ while jogar:
             else:
                 print("Você errou! O número secreto é MENOR.")
 
-            # Proteção contra letras nas próximas tentativas
+            # PROTEÇÃO CONTRA LETRAS NAS PRÓXIMAS TENTATIVAS
             while True:
                 try:
                     palpite = int(input("Tente novamente: "))
@@ -141,20 +145,58 @@ while jogar:
         mostrar_palpites(palpites)
 
         # CONVITE PARA A FASE SECRETA QUANDO ATINGIR 80 PONTOS
+        # Só oferece a fase secreta se tiver 80 pontos ou mais
+        # e se o convite ainda não tiver sido oferecido.
         if pontuacao >= 80 and fase_secreta_jogada == False:
+
             print("\nPARABÉNS! Você atingiu os 80 pontos!")
-            quer_secreta = input("Deseja jogar a fase secreta? (s/n): ").lower()
-            fase_secreta_jogada = True  # Marca que já fizemos o convite
+            print("Você desbloqueou a fase secreta!")
+
+            quer_secreta = input(
+                "Deseja jogar a fase secreta? Ela vale 60 pontos! (s/n): "
+            ).lower()
+
+            # VALIDAÇÃO: PERMITE SOMENTE S OU N
+            while quer_secreta != "s" and quer_secreta != "n":
+                print("Opção inválida! Digite apenas s ou n.")
+                quer_secreta = input(
+                    "Deseja jogar a fase secreta? (s/n): "
+                ).lower()
+
+            # Marca que o convite já foi oferecido
+            fase_secreta_jogada = True
 
             if quer_secreta == "s":
-                ir_para_secreta = True  # Faz o próximo loop ir direto para a fase 4
+                ir_para_secreta = True
+
             else:
-                continuar = input("Deseja jogar novamente? (s/n): ").lower()
+                continuar = input(
+                    "Deseja jogar novamente? (s/n): "
+                ).lower()
+
+                # VALIDAÇÃO PARA CONTINUAR JOGANDO
+                while continuar != "s" and continuar != "n":
+                    print("Opção inválida! Digite apenas s ou n.")
+                    continuar = input(
+                        "Deseja jogar novamente? (s/n): "
+                    ).lower()
+
                 if continuar == "n":
                     jogar = False
+
         else:
-            # PERGUNTAR SE DESEJA JOGAR NOVAMENTE (Fluxo normal)
-            continuar = input("Deseja jogar novamente? (s/n): ").lower()
+            # PERGUNTAR SE DESEJA JOGAR NOVAMENTE
+            continuar = input(
+                "Deseja jogar novamente? (s/n): "
+            ).lower()
+
+            # VALIDAÇÃO PARA CONTINUAR JOGANDO
+            while continuar != "s" and continuar != "n":
+                print("Opção inválida! Digite apenas s ou n.")
+                continuar = input(
+                    "Deseja jogar novamente? (s/n): "
+                ).lower()
+
             if continuar == "n":
                 jogar = False
 
@@ -163,5 +205,6 @@ while jogar:
         print("Até a próxima!!!")
         jogar = False
 
+# FINALIZAÇÃO DO JOGO
 print("Pontuação final:", pontuacao)
 print("Obrigado por jogar!")
